@@ -13,6 +13,7 @@ Wuchta słów do nauki, a wszystko w zwykłym HTML, CSS i JavaScripcie. Nie trza
 - Słownik, szukanie, ulubione, powtórki, historia i statystyki.
 - Postęp zapisany ino u ciebie. Wyniki idzie wyćpić, ale apka wpierw zapyta, a ulubione zostaną.
 - Jasny abo ciemny wygląd, zapamiętany na zaś, i regionalne obraziki.
+- Idzie ją zainstalować na telefonie i ćwiczyć bez internetu. Android: menu przeglądarki → „Zainstaluj” abo „Dodaj do ekranu głównego”. iPhone: Safari → Udostępnij → „Do ekranu początkowego”.
 - Czcionki i grafiki są na miejscu, apka nie ciągnie ich z obcych serwerów.
 
 ## Jak to wyrychtować u siebie — najprościej
@@ -65,6 +66,8 @@ To ino podgląd u ciebie. Po publikacji apka nie potrzebuje Pythona ani własneg
 - `progress.js` — zapis ino w przeglądarce.
 - `theme.js` — motyw jasny i ciemny.
 - `style.css` — wygląd i lokalne deklaracje czcionek.
+- `manifest.webmanifest`, `assets/icons/` — nazwa i ikony apki na telefonie.
+- `sw.js` — działanie bez internetu. Jak dodasz abo usuniesz plik strony, popraw też listę `FILES` w tym pliku.
 - `assets/fonts/` — pliki fontów.
 - `braki.html` — podsumowanie uzupełnienia słownika.
 - `wielkopolska-outline.svg`, `koziolki.svg`, `favicon.svg` — obraziki.
