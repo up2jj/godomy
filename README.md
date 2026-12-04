@@ -7,7 +7,7 @@ Wuchta słów do nauki, a wszystko w zwykłym HTML, CSS i JavaScripcie. Nie trza
 ## Co tu momy
 
 - 2011 haseł i wariantów gwary wielkopolskiej. Dyć to wuchta!
-- Quiz, fiszki (idzie je też odwracać spacją) i wpisywanie odpowiedzi.
+- Quiz i fiszki (idzie je też odwracać spacją).
 - Z gwary na polski, z polskiego na gwarę abo na chybił trafił.
 - Na początek całki zestaw słów, a zaś dobór nowych i tych, co je ćwiczysz najrzadziej.
 - Słownik, szukanie, ulubione, powtórki, historia i statystyki.
@@ -61,7 +61,7 @@ To ino podgląd u ciebie. Po publikacji apka nie potrzebuje Pythona ani własneg
 ## Co w którym pliku
 
 - `index.html` — główna strona.
-- `app.js` — quiz, fiszki, wpisywanie słów, słownik i statystyki.
+- `app.js` — quiz, fiszki, słownik i statystyki.
 - `words.js` — baza 2011 haseł; stałe identyfikatory `id` łączą słowa z postępem.
 - `progress.js` — zapis ino w przeglądarce.
 - `theme.js` — motyw jasny i ciemny.

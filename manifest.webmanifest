@@ -1,7 +1,7 @@
 {
   "name": "Godomy! — gwara wielkopolska",
   "short_name": "Godomy!",
-  "description": "Ucz się gwary wielkopolskiej: quiz, fiszki i wpisywanie słów w obie strony.",
+  "description": "Ucz się gwary wielkopolskiej: quiz i fiszki w obie strony.",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",
