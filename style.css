@@ -3,63 +3,63 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(assets/fonts/dm-sans-400.ttf) format('truetype');
+  src: url(assets/fonts/dm-sans-400.woff2) format('woff2');
 }
 @font-face {
   font-family: 'DM Sans';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(assets/fonts/dm-sans-500.ttf) format('truetype');
+  src: url(assets/fonts/dm-sans-500.woff2) format('woff2');
 }
 @font-face {
   font-family: 'DM Sans';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(assets/fonts/dm-sans-600.ttf) format('truetype');
+  src: url(assets/fonts/dm-sans-600.woff2) format('woff2');
 }
 @font-face {
   font-family: 'DM Sans';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(assets/fonts/dm-sans-700.ttf) format('truetype');
+  src: url(assets/fonts/dm-sans-700.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(assets/fonts/manrope-400.ttf) format('truetype');
+  src: url(assets/fonts/manrope-400.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(assets/fonts/manrope-500.ttf) format('truetype');
+  src: url(assets/fonts/manrope-500.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(assets/fonts/manrope-600.ttf) format('truetype');
+  src: url(assets/fonts/manrope-600.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(assets/fonts/manrope-700.ttf) format('truetype');
+  src: url(assets/fonts/manrope-700.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(assets/fonts/manrope-800.ttf) format('truetype');
+  src: url(assets/fonts/manrope-800.woff2) format('woff2');
 }
 
 :root{color-scheme:light;--paper:#f7f5ef;--white:#fffefa;--ink:#20241f;--muted:#74786d;--line:#dedfd4;--orange:#e66737;--green:#43614c;--pale:#e9ede2;--strong-bg:#20241f;--strong-text:#fffefa;--strong-hover:#3c4938;--source-bg:#eeeee5;--toolbar-bg:#f1f2e9;--active-bg:#fdf1e8;--active-ring:#f4d4bf;--control-line:#c7cabc;--hover-bg:#fff5eb;--success-bg:#e9f1e5;--success-line:#718d6b;--error-bg:#fce8df;--error-text:#a64a29;--disabled-bg:#eeeee7;--revealed-bg:#ebefdf;--favorite-bg:#fae1d1;--notice-bg:#fff0df;--tile-bg:#20241f;--tile-text:#f7f5ef;--tile-shadow:#dddfd1;--tile-muted:#c4c8bd;--tile-label:#b4baaa;--favorite-color:#9b9f8f;--footer-color:#4c5348;--entry-color:#5c6455}
