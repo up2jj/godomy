@@ -19,9 +19,8 @@ window.GodomyProgress=(()=>{
  }
  function note(){return available?'Postęp i ulubione zapisują się w tej przeglądarce. Usunięcie jej danych usuwa zapis.':'Zapis w przeglądarce jest niedostępny. Postęp zostaje tylko na czas tej wizyty.';}
  function status(){
-  const noteElement=document.querySelector('.local-note'),badge=document.querySelector('.storage-badge');
+  const noteElement=document.querySelector('.local-note');
   if(noteElement){noteElement.textContent=available?'Postęp zapisany w tej przeglądarce':'Zapis lokalny niedostępny';noteElement.title=note();}
-  if(badge){badge.textContent=available?'Zapis lokalny':'Zapis niedostępny';badge.title=note();badge.classList.toggle('storage-error',!available);}
  }
  try{
   const probe=KEY+':probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe);
