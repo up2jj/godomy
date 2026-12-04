@@ -87,3 +87,6 @@
 
 .top-right{display:flex;align-items:center}@media(max-width:800px){.top-right>b{display:none}}
 .report-link{display:inline-block;margin:8px 0 0 8px;padding:8px 14px;color:inherit;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}.empty .report-link{margin:14px 0 0}
+@media(hover:none){.keys-only{display:none}}
+.section-intro h1{font-size:22px;line-height:1.25;letter-spacing:-.6px;font-weight:600;margin:0}
+@media(max-width:500px){main{padding-top:14px}.section-intro{margin:12px 0}.section-intro h1{font-size:20px}.mode{flex-direction:row;align-items:center;gap:10px;min-height:0;padding:12px 14px}.mode small,.selection-note,.session-count{display:none}.mode-icon{font-size:20px}.practice{margin-top:12px}.practice-toolbar{padding:12px 17px}.select-group{flex-flow:row nowrap;width:100%;justify-content:space-between}.select-group select{max-width:100%}}
