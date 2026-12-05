@@ -74,6 +74,7 @@ To ino podgląd u ciebie. Po publikacji apka nie potrzebuje Pythona ani własneg
 - `wielkopolska-outline.svg`, `koziolki.svg`, `favicon.svg` — obraziki.
 - `.nojekyll` — żeby strona była wyrychtowana do publikacji statycznej.
 - `.github/workflows/pages.yml` — automatyczna publikacja, jak kto chce.
+- `tests/` — testy, co je GitHub puszcza przed każdą publikacją; jak nie przejdą, strona się nie zmieni. U siebie: `node --test 'tests/*.test.js'` (trza mieć Node.js, ino do testów).
 - `licenses/` i `regional-art-credits.txt` — licencje zewnętrznych grafik i czcionek.
 
 Nie ruszaj identyfikatorów słów, co już są, bo dotychczasowy postęp pójdzie w pyry. Jak zmienisz pliki, wystarczy zapisać je w repozytorium jeszczek raz.
