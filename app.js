@@ -24,8 +24,9 @@ function loadSettings(){
 function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify({mode,direction,set}));}catch{}}
 const directionLabel=d=>d==='gp'?'Gwara → polski ogólny':'Polski ogólny → gwara';
 const ids=new Map(WORDS.map(w=>[w.id,w]));
-const alternatives=w=>new Set(w.answers.map(norm));
-const sameMeaning=(a,b)=>a.answers.some(x=>alternatives(b).has(norm(x)));
+const alternativeCache=new Map();
+const alternatives=w=>{let a=alternativeCache.get(w.id);if(!a){a=new Set(w.answers.map(norm));alternativeCache.set(w.id,a);}return a;};
+const sameMeaning=(a,b)=>{const x=alternatives(a),y=alternatives(b);for(const v of x)if(y.has(v))return true;return false;};
 // Powtórki: pomyłka wraca od razu, a po kolejnych dobrych odpowiedziach po 1, 3, 7 i 21 dniach.
 // Słowo w cyklu ma pole due (termin); box to liczba dobrych odpowiedzi od ostatniej pomyłki.
 const INTERVALS=[1,3,7,21];
@@ -44,7 +45,29 @@ const isDue=w=>dueDirections(w).length>0;
 function pool(){return WORDS.filter(w=>set==='basic'?basicNames.includes(w.d):set==='favorites'?saved.favorites.includes(w.id):set==='review'?isDue(w):true);}
 // Powtórki pytają w kierunku, w którym była pomyłka; inaczej słowo nie zeszłoby z listy.
 function questionDirection(w,review){const due=review?dueDirections(w):[],options=due.length?due:['gp','pg'];return options.includes(direction)?direction:options[Math.floor(Math.random()*options.length)];}
-function makeQuestion(w,review){const d=questionDirection(w,review);const answer=d==='gp'?w.p:w.d;const candidates=shuffle(WORDS.filter(v=>v.id!==w.id&&!sameMeaning(w,v)));const used=new Set([norm(answer)]);const other=[];for(const v of candidates){const s=d==='gp'?v.p:v.d;if(!used.has(norm(s))){used.add(norm(s));other.push(s);}if(other.length===3)break;}return {w,d,options:shuffle([answer,...other]),answer,done:false,flipped:false};}
+// Błędne odpowiedzi mają przypominać pytanie i poprawną odpowiedź (pisownią i częścią mowy),
+// bo inaczej wystarczy wybrać tę najbardziej podobną do pytanego słowa.
+const bigramCache=new Map();
+function bigrams(s){let b=bigramCache.get(s);if(!b){const n=norm(s);b=new Set();for(let i=0;i<n.length-1;i++)b.add(n.slice(i,i+2));bigramCache.set(s,b);}return b;}
+function similarity(a,b){const x=bigrams(a),y=bigrams(b);let n=0;for(const g of x)if(y.has(g))n++;return x.size+y.size?2*n/(x.size+y.size):0;}
+const wordKind=meaning=>{const first=meaning.split(/[,;(]/)[0].trim();return /ć(\s|$)/.test(first)?'verb':/\s/.test(first)?'phrase':'word';};
+const STOPWORDS=new Set(['bardzo','albo','kogos','czegos','komus','czyms','kims','ktos','cos','siebie','sobie','ktory','ktora','ktore','jako','przez','czyjes','czegos']);
+// Rdzenie (5 liter) ważnych wyrazów znaczenia: „przygotować” i „przygotowywać” to prawie to samo.
+const stemCache=new Map();
+function stems(s){let x=stemCache.get(s);if(!x){x=new Set(norm(s).split(' ').filter(t=>t.length>=4&&!STOPWORDS.has(t)).map(t=>t.slice(0,5)));stemCache.set(s,x);}return x;}
+// Słowa gwarowe z tym samym rdzeniem (rychtować, narychtować) zwykle znaczą prawie to samo.
+const rootCache=new Map();
+function roots(s){let x=rootCache.get(s);if(!x){x=norm(s).split(' ').filter(t=>t.length>=5);rootCache.set(s,x);}return x;}
+const sameRoot=(a,b)=>roots(a).some(x=>roots(b).some(y=>y.includes(x.slice(0,5))||x.includes(y.slice(0,5))));
+const sharesStem=(a,b)=>{const x=stems(a);for(const k of stems(b))if(x.has(k))return true;return false;};
+function distractors(w,d,answer){
+ const prompt=d==='gp'?w.d:w.p,text=v=>d==='gp'?v.p:v.d,kind=wordKind(w.p);
+ const scored=WORDS.filter(v=>v.id!==w.id&&!sameMeaning(w,v)&&!sharesStem(w.p,v.p)&&!sameRoot(w.d,v.d)).map(v=>{const t=text(v);return {t,score:3*similarity(prompt,t)+2*similarity(answer,t)+(wordKind(v.p)===kind?1.5:0)+.5*(1-Math.abs(t.length-answer.length)/Math.max(t.length,answer.length))+Math.random()*.6};}).sort((a,b)=>b.score-a.score);
+ const used=new Set([norm(answer)]),out=[];
+ for(const {t} of scored){if(!used.has(norm(t))){used.add(norm(t));out.push(t);}if(out.length===3)break;}
+ return out;
+}
+function makeQuestion(w,review){const d=questionDirection(w,review);const answer=d==='gp'?w.p:w.d;return {w,d,options:shuffle([answer,...distractors(w,d,answer)]),answer,done:false,flipped:false};}
 function roundWords(list,repeatMistakes=false){
  const key=w=>direction==='pg'?w.p.toLocaleLowerCase('pl').trim().replace(/\s+/g,' '):w.id,groups=new Map(),counts=new Map();
  for(const w of WORDS){const k=key(w),count=direction==='mix'?['gp','pg'].reduce((n,d)=>n+(saved.attempts[w.id+'-'+d]?.total||0),0):(saved.attempts[w.id+'-'+direction]?.total||0);counts.set(k,(counts.get(k)||0)+count);}
