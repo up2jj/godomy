@@ -12,6 +12,9 @@ window.GodomyProgress=(()=>{
    const match=/^(\d+)-(gp|pg)$/.exec(key);
    if(!match||Number(match[1])>=WORDS.length||!a||!Number.isSafeInteger(a.total)||a.total<1||!Number.isSafeInteger(a.correct)||a.correct<0||a.correct>a.total)continue;
    out.attempts[key]={total:a.total,correct:a.correct,last:a.last===true};
+   if(Number.isInteger(a.box)&&a.box>=0&&a.box<=10)out.attempts[key].box=a.box;
+   if(Number.isFinite(a.due))out.attempts[key].due=a.due;
+   else if(a.last===false&&a.box===undefined){out.attempts[key].box=0;out.attempts[key].due=0;} // dawny zapis: pomyłka czeka na powtórkę
   }
   out.history=(Array.isArray(value.history)?value.history:[]).filter(h=>h&&['quiz','flash','type'].includes(h.mode)&&['gp','pg','mix'].includes(h.direction)&&Number.isInteger(h.total)&&h.total>=1&&h.total<=10&&Number.isInteger(h.correct)&&h.correct>=0&&h.correct<=h.total&&Number.isFinite(Date.parse(h.date))).slice(0,50).map(h=>({id:typeof h.id==='string'?h.id:crypto.randomUUID(),mode:h.mode,direction:h.direction,total:h.total,correct:h.correct,date:h.date}));
   out.roundsTotal=Math.max(out.history.length,Number.isSafeInteger(value.roundsTotal)&&value.roundsTotal>=0?value.roundsTotal:0);

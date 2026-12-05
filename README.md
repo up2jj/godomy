@@ -10,6 +10,7 @@ Wuchta słów do nauki, a wszystko w zwykłym HTML, CSS i JavaScripcie. Nie trza
 - Quiz i fiszki (idzie je też odwracać spacją).
 - Z gwary na polski, z polskiego na gwarę abo na chybił trafił.
 - Na początek całki zestaw słów, a zaś dobór nowych i tych, co je ćwiczysz najrzadziej.
+- Pomyłki wracają do powtórki od razu, a zaś po 1, 3, 7 i 21 dniach, aż słowo siedzi w głowie na dobre.
 - Słownik, szukanie, ulubione, powtórki, historia i statystyki.
 - Postęp zapisany ino u ciebie. Wyniki idzie wyćpić, ale apka wpierw zapyta, a ulubione zostaną.
 - Jasny abo ciemny wygląd, zapamiętany na zaś, i regionalne obraziki.
