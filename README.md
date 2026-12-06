@@ -11,6 +11,7 @@ Wuchta słów do nauki, a wszystko w zwykłym HTML, CSS i JavaScripcie. Nie trza
 - Z gwary na polski, z polskiego na gwarę abo na chybił trafił.
 - Na początek całki zestaw słów, a zaś dobór nowych i tych, co je ćwiczysz najrzadziej.
 - Pomyłki wracają do powtórki od razu, a zaś po 1, 3, 7 i 21 dniach, aż słowo siedzi w głowie na dobre.
+- Każde słowo idzie udostępnić: link pokazuje w komunikatorach podgląd z hasłem i otwiera je w słowniku.
 - Słownik, szukanie, ulubione, powtórki, historia i statystyki.
 - Postęp zapisany ino u ciebie. Wyniki idzie wyćpić, ale apka wpierw zapyta, a ulubione zostaną.
 - Jasny abo ciemny wygląd, zapamiętany na zaś, i regionalne obraziki.
@@ -74,6 +75,8 @@ To ino podgląd u ciebie. Po publikacji apka nie potrzebuje Pythona ani własneg
 - `wielkopolska-outline.svg`, `koziolki.svg`, `favicon.svg` — obraziki.
 - `.nojekyll` — żeby strona była wyrychtowana do publikacji statycznej.
 - `.github/workflows/pages.yml` — automatyczna publikacja, jak kto chce.
+- `slug.js`, `scripts/build-share-pages.js` — adresy słów do udostępniania. Strony `s/<słowo>/` z podglądem linku robi GitHub przy publikacji, więc nie ma ich w repozytorium. Nie zmieniaj `slug.js`, bo udostępnione linki przestaną działać.
+- `assets/og-image.png` — obrazek do podglądu linku.
 - `tests/` — testy, co je GitHub puszcza przed każdą publikacją; jak nie przejdą, strona się nie zmieni. U siebie: `node --test 'tests/*.test.js'` (trza mieć Node.js, ino do testów).
 - `licenses/` i `regional-art-credits.txt` — licencje zewnętrznych grafik i czcionek.
 

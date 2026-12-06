@@ -21,11 +21,11 @@ function loadApp({store={},clock={now:new Date(2026,11,5,20,30).getTime()}}={}){
   Date:FakeDate,URL,console,performance,crypto:require('node:crypto').webcrypto,
   document:{querySelector:q=>q==='#main'?main:q==='dialog[open]'?null:element(),querySelectorAll:()=>[],addEventListener(){}},
   localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v);},removeItem:k=>{delete store[k];}},
-  location:{href:'https://example.test/godomy/'},scrollTo(){},
+  location:{href:'https://example.test/godomy/',pathname:'/godomy/',search:'',hash:''},history:{replaceState(){}},scrollTo(){},addEventListener(){},
  };
  context.window=context;
  vm.createContext(context);
- for(const file of ['words.js','progress.js','app.js'])vm.runInContext(read(file),context,{filename:file});
+ for(const file of ['words.js','slug.js','progress.js','app.js'])vm.runInContext(read(file),context,{filename:file});
  const run=code=>vm.runInContext(code,context);
  return {run,main,store,clock,
   // Wartości z kontekstu strony przenosimy przez JSON, żeby assert.deepStrictEqual porównywał zwykłe obiekty.

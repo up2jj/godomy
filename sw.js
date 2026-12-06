@@ -2,7 +2,7 @@
 // Działanie offline. Z siecią zawsze pobiera najnowsze pliki; kopia służy bez sieci lub przy bardzo wolnym łączu.
 // Nowy plik strony dopisz do FILES, a usunięty skreśl: brakujący plik blokuje instalację trybu offline.
 const CACHE='godomy-offline-v1:'+new URL(self.registration.scope).pathname;
-const FILES=['./','braki.html','style.css','theme.js','words.js','progress.js','app.js','manifest.webmanifest',
+const FILES=['./','braki.html','style.css','theme.js','words.js','slug.js','progress.js','app.js','manifest.webmanifest',
  'favicon.svg','koziolki.svg','wielkopolska-outline.svg',
  ...['400','500','600','700'].map(w=>`assets/fonts/dm-sans-${w}.woff2`),
  ...['400','500','600','700','800'].map(w=>`assets/fonts/manrope-${w}.woff2`),
