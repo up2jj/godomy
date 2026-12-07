@@ -28,6 +28,7 @@ test('lista plików offline w sw.js zgadza się z plikami strony',()=>{
  for(const m of read('style.css').matchAll(/url\(([^)"':]+)\)/g))used.add(m[1]);
  for(const f of used){
   if(f==='assets/icons/apple-touch-icon.png')continue; // iOS pobiera ją przy instalacji, nie przy nauce
+  if(f==='s/')continue; // spis słów powstaje przy publikacji i działa tylko z siecią
   assert.ok(files.includes(f),`plik ${f} jest używany, ale nie ma go na liście offline w sw.js`);
  }
 });

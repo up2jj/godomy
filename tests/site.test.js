@@ -16,6 +16,9 @@ test('publikowany katalog ma wszystko, czego strona używa, i nic poza tym',()=>
   const sandbox={URL,self:{registration:{scope:'https://example.test/godomy/'},addEventListener(){}}};
   vm.createContext(sandbox);vm.runInContext(read('sw.js'),sandbox);
   for(const f of vm.runInContext('FILES',sandbox))if(f!=='./')used.add(f);
+  const sitemap=read('sitemap.xml');
+  assert.match(sitemap,/<loc>https:\/\/up2jj\.github\.io\/godomy\/s\/wuchta\/<\/loc>/);
+  for(const m of sitemap.matchAll(/<loc>https:\/\/up2jj\.github\.io\/godomy\/([^<]*)<\/loc>/g))assert.ok(has(m[1]+'index.html'),`sitemap.xml wskazuje brakującą stronę ${m[1]}`);
   for(const f of used)assert.ok(has(f),`brak ${f} w publikowanym katalogu (dopisz go do FILES w scripts/build-site.js)`);
   for(const f of ['tests','scripts','README.md','.github','.gitignore'])assert.ok(!has(f),`${f} nie powinien być publikowany`);
  }finally{fs.rmSync(out,{recursive:true,force:true});}

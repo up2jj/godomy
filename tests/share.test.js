@@ -24,7 +24,18 @@ test('strony do udostępniania mają podgląd linku i prowadzą do słowa',()=>{
   assert.match(html,/<meta property="og:title" content="„wuchta” po wielkopolsku">/);
   assert.match(html,/og:description" content="wuchta — duża ilość, mnóstwo\./);
   assert.match(html,/og:image" content="https:\/\/up2jj\.github\.io\/godomy\/assets\/og-image\.png"/);
-  assert.match(html,/location\.replace\("\.\.\/\.\.\/#slowo\/wuchta"\)/);
+  assert.match(html,/<h1>wuchta<\/h1>\s*<p class="meaning">duża ilość, mnóstwo<\/p>/);
+  assert.match(html,/<a class="primary" href="\.\.\/\.\.\/#slowo\/wuchta">/);
+  assert.match(html,/<link rel="canonical" href="https:\/\/up2jj\.github\.io\/godomy\/s\/wuchta\/">/);
+  // Bez automatycznego przekierowania: inaczej wyszukiwarki pomijają treść hasła.
+  assert.doesNotMatch(html,/http-equiv="refresh"|location\.replace/);
+  const ld=JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(html)[1]);
+  assert.equal(ld['@type'],'DefinedTerm');assert.equal(ld.name,'wuchta');
+  // Sąsiednie hasła i spis prowadzą do istniejących stron.
+  for(const m of html.matchAll(/href="\.\.\/([a-z0-9-]+)\/"/g))assert.ok(fs.existsSync(path.join(out,m[1],'index.html')),m[1]);
+  const index=fs.readFileSync(path.join(out,'index.html'),'utf8');
+  assert.match(index,/<li><a href="wuchta\/">wuchta<\/a> — duża ilość, mnóstwo<\/li>/);
+  assert.equal([...index.matchAll(/<li><a href="/g)].length,build(out));
   const tricky=fs.readFileSync(path.join(out,'tej-ojciec-szklorz-matka-szklanka','index.html'),'utf8');
   assert.doesNotMatch(tricky,/content="[^"]*"[^ >]*"/,'cudzysłowy w treści muszą być zakodowane');
  }finally{fs.rmSync(out,{recursive:true,force:true});}
