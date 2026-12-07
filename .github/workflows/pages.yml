@@ -27,11 +27,8 @@ jobs:
       - name: Run tests
         run: node --test 'tests/*.test.js'
 
-  deploy:
+  build:
     needs: test
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -48,6 +45,17 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: .
+
+  # Deploy lives in its own job: "Re-run failed jobs" then reuses the
+  # artifact from build instead of uploading a second one with the same
+  # name (which makes deploy-pages fail with "Multiple artifacts").
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
