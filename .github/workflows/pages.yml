@@ -59,3 +59,11 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Check the published site
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          fetch() { curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors "$1"; }
+          fetch "$SITE" | grep -q '<title>Godomy' || { echo "::error::Strona główna nie działa: $SITE"; exit 1; }
+          fetch "${SITE}s/wuchta/" | grep -q 'og:title' || { echo "::error::Strona słowa nie działa: ${SITE}s/wuchta/"; exit 1; }
+          echo "Strona działa: $SITE"
