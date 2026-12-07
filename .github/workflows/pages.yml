@@ -3,6 +3,9 @@ name: Publish Godomy to GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - README.md
+      - .github/dependabot.yml
   workflow_dispatch:
 
 permissions:
