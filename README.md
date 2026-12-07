@@ -76,6 +76,7 @@ To ino podgląd u ciebie. Po publikacji apka nie potrzebuje Pythona ani własneg
 - `.nojekyll` — żeby strona była wyrychtowana do publikacji statycznej.
 - `.github/workflows/pages.yml` — automatyczna publikacja, jak kto chce.
 - `slug.js`, `scripts/build-share-pages.js` — adresy słów do udostępniania. Strony `s/<słowo>/` z podglądem linku robi GitHub przy publikacji, więc nie ma ich w repozytorium. Nie zmieniaj `slug.js`, bo udostępnione linki przestaną działać.
+- `scripts/build-site.js` — przy publikacji przez GitHub Actions składa do `_site/` ino pliki strony, bez testów i skryptów. Nowy plik strony dopisz tam do `FILES`, inaczej testy nie przejdą.
 - `assets/og-image.png` — obrazek do podglądu linku.
 - `tests/` — testy, co je GitHub puszcza przed każdą publikacją; jak nie przejdą, strona się nie zmieni. U siebie: `node --test 'tests/*.test.js'` (trza mieć Node.js, ino do testów).
 - `licenses/` i `regional-art-credits.txt` — licencje zewnętrznych grafik i czcionek.
